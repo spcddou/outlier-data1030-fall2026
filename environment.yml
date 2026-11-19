@@ -1,3 +1,5 @@
+# Same as the course environment file (BrownDSI/DATA1030-fall2026, data1030.yml).
+# Create: conda env create -f environment.yml ; conda activate data1030
 name: data1030
 channels:
 - conda-forge
