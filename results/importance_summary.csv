@@ -1,19 +1,19 @@
 model,method,feature,share
 RandomForest,permutation,lag_0,0.9129563407156484
-RandomForest,permutation,lag_1,0.007658868533589126
-RandomForest,permutation,lag_2,0.03406987717926537
-RandomForest,permutation,lag_3,0.028848538597884096
-RandomForest,permutation,state (51 dummies),0.016466374973612974
+RandomForest,permutation,lag_1,0.007658868533589153
+RandomForest,permutation,lag_2,0.03406987717926539
+RandomForest,permutation,lag_3,0.028848538597884114
+RandomForest,permutation,state (51 dummies),0.016466374973612995
 RandomForest,impurity,lag_0,0.9332939417987138
 RandomForest,impurity,lag_1,0.00962318568794424
 RandomForest,impurity,lag_2,0.013281338993750594
 RandomForest,impurity,lag_3,0.021170607115904506
 RandomForest,impurity,state (51 dummies),0.02263092640368678
-RandomForest,SHAP,lag_0,0.8767645161033297
-RandomForest,SHAP,lag_1,0.029988188607745356
-RandomForest,SHAP,lag_2,0.04424635905688313
-RandomForest,SHAP,lag_3,0.024153605364551987
-RandomForest,SHAP,state (51 dummies),0.024847330867489914
+RandomForest,SHAP,lag_0,0.875249387902917
+RandomForest,SHAP,lag_1,0.030088774242360436
+RandomForest,SHAP,lag_2,0.0448024577421772
+RandomForest,SHAP,lag_3,0.025057664579178573
+RandomForest,SHAP,state (51 dummies),0.024801715533366898
 XGBoost,permutation,lag_0,0.6078687936748165
 XGBoost,permutation,lag_1,0.21125252646276327
 XGBoost,permutation,lag_2,0.04608935111554901
@@ -34,11 +34,11 @@ XGBoost,cover,lag_1,0.11755466347342201
 XGBoost,cover,lag_2,0.10725998304918156
 XGBoost,cover,lag_3,0.11012585836889625
 XGBoost,cover,state (51 dummies),0.2757268808384223
-XGBoost,SHAP,lag_0,0.6429136395454407
-XGBoost,SHAP,lag_1,0.20711980760097504
-XGBoost,SHAP,lag_2,0.043218497186899185
-XGBoost,SHAP,lag_3,0.08371777832508087
-XGBoost,SHAP,state (51 dummies),0.023030314594507217
+XGBoost,SHAP,lag_0,0.6413314342498779
+XGBoost,SHAP,lag_1,0.20668785274028778
+XGBoost,SHAP,lag_2,0.044753313064575195
+XGBoost,SHAP,lag_3,0.0839577168226242
+XGBoost,SHAP,state (51 dummies),0.023269610479474068
 Ridge,abs_coef,state_01,0.04884477938037905
 Ridge,abs_coef,state_02,0.5630771442158277
 Ridge,abs_coef,state_04,0.24263758865611657
