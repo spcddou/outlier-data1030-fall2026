@@ -1,0 +1,93 @@
+model,method,feature,share
+RandomForest,permutation,lag_0,0.9129563407156484
+RandomForest,permutation,lag_1,0.007658868533589121
+RandomForest,permutation,lag_2,0.034069877179265365
+RandomForest,permutation,lag_3,0.028848538597884096
+RandomForest,permutation,state (51 dummies),0.01646637497361297
+RandomForest,impurity,lag_0,0.9332939417987138
+RandomForest,impurity,lag_1,0.00962318568794424
+RandomForest,impurity,lag_2,0.013281338993750594
+RandomForest,impurity,lag_3,0.021170607115904506
+RandomForest,impurity,state (51 dummies),0.02263092640368678
+RandomForest,SHAP,lag_0,0.8767645161033297
+RandomForest,SHAP,lag_1,0.029988188607745356
+RandomForest,SHAP,lag_2,0.04424635905688313
+RandomForest,SHAP,lag_3,0.024153605364551987
+RandomForest,SHAP,state (51 dummies),0.024847330867489914
+XGBoost,permutation,lag_0,0.6615192888887751
+XGBoost,permutation,lag_1,0.19166262455546043
+XGBoost,permutation,lag_2,0.04485816488592668
+XGBoost,permutation,lag_3,0.08558612580819461
+XGBoost,permutation,state (51 dummies),0.01637379586164314
+XGBoost,gain,lag_0,0.7769304456601176
+XGBoost,gain,lag_1,0.12777579904504419
+XGBoost,gain,lag_2,0.03836936013493673
+XGBoost,gain,lag_3,0.028589239599690605
+XGBoost,gain,state (51 dummies),0.028335155560210844
+XGBoost,weight,lag_0,0.16899197099858312
+XGBoost,weight,lag_1,0.12005208000919058
+XGBoost,weight,lag_2,0.12331984529173741
+XGBoost,weight,lag_3,0.1275066695600005
+XGBoost,weight,state (51 dummies),0.4601294341404884
+XGBoost,cover,lag_0,0.39879712188113525
+XGBoost,cover,lag_1,0.11206383104442996
+XGBoost,cover,lag_2,0.10242670725257584
+XGBoost,cover,lag_3,0.10894364777321928
+XGBoost,cover,state (51 dummies),0.27776869204863963
+XGBoost,SHAP,lag_0,0.6568796634674072
+XGBoost,SHAP,lag_1,0.19114536046981812
+XGBoost,SHAP,lag_2,0.05846432223916054
+XGBoost,SHAP,lag_3,0.07003466039896011
+XGBoost,SHAP,state (51 dummies),0.023475980386137962
+Ridge,abs_coef,state_01,0.04884477938037905
+Ridge,abs_coef,state_02,0.5630771442158277
+Ridge,abs_coef,state_04,0.24263758865611657
+Ridge,abs_coef,state_05,0.07936660003632394
+Ridge,abs_coef,state_06,0.29917299227219235
+Ridge,abs_coef,state_08,0.23394244601387407
+Ridge,abs_coef,state_09,0.1854222721498531
+Ridge,abs_coef,state_10,0.038624293224380206
+Ridge,abs_coef,state_11,0.5778245747346807
+Ridge,abs_coef,state_12,0.030846699212578165
+Ridge,abs_coef,state_13,0.034267012558132824
+Ridge,abs_coef,state_15,0.2951315814432891
+Ridge,abs_coef,state_16,0.26646074895638217
+Ridge,abs_coef,state_17,0.25161064172107905
+Ridge,abs_coef,state_18,0.16521205815884982
+Ridge,abs_coef,state_19,0.28697657073128013
+Ridge,abs_coef,state_20,0.20170605630941044
+Ridge,abs_coef,state_21,0.07294999606659382
+Ridge,abs_coef,state_22,0.3089473416108328
+Ridge,abs_coef,state_23,0.19043819352589156
+Ridge,abs_coef,state_24,0.00968009921063318
+Ridge,abs_coef,state_25,0.07455217242576684
+Ridge,abs_coef,state_26,0.06974892088482172
+Ridge,abs_coef,state_27,0.21056285701760755
+Ridge,abs_coef,state_28,0.3364812802059001
+Ridge,abs_coef,state_29,0.12818995931878777
+Ridge,abs_coef,state_30,0.135775323299527
+Ridge,abs_coef,state_31,0.3423610658322634
+Ridge,abs_coef,state_32,0.2774144522447964
+Ridge,abs_coef,state_33,0.4105657525684875
+Ridge,abs_coef,state_34,0.1357888989398432
+Ridge,abs_coef,state_35,0.5427165553261035
+Ridge,abs_coef,state_36,0.20392861812871899
+Ridge,abs_coef,state_37,0.0825422703300014
+Ridge,abs_coef,state_38,0.4184208914489209
+Ridge,abs_coef,state_39,0.15140532473574075
+Ridge,abs_coef,state_40,0.10908524813368886
+Ridge,abs_coef,state_41,0.06126584315207451
+Ridge,abs_coef,state_42,0.23781631967659442
+Ridge,abs_coef,state_44,0.06202131752837885
+Ridge,abs_coef,state_45,0.09071943118828443
+Ridge,abs_coef,state_46,0.4124842737982344
+Ridge,abs_coef,state_47,0.07465714161530228
+Ridge,abs_coef,state_48,0.08781538928445076
+Ridge,abs_coef,state_49,0.35498447854056225
+Ridge,abs_coef,state_50,0.41524221665894495
+Ridge,abs_coef,state_51,0.212392823251769
+Ridge,abs_coef,state_53,0.1530427878985633
+Ridge,abs_coef,state_54,0.3136012393668339
+Ridge,abs_coef,state_55,0.22358956634743668
+Ridge,abs_coef,state_56,0.11270576109066893
+Ridge,abs_coef,lag_0,1.2436122604927995
