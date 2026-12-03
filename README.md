@@ -7,7 +7,7 @@ We study whether a state's recent unemployment history can predict its unemploym
 | Folder / file | Contents |
 |---|---|
 | `data/` | BLS raw API responses (`raw/`), the state-month panel, EDA pairs, data dictionary |
-| `src/` | notebooks and scripts (run from `src/`): midterm, tuning, `final_pipeline.ipynb`, `interpretability.ipynb` |
+| `src/` | notebooks and scripts (run from `src/`) |
 | `figures/` | all figures, saved at 300 dpi |
 | `results/` | score tables, predictions, saved best model |
 | `report/` | midterm report (PDF, Word) |
@@ -27,29 +27,9 @@ Run order (from `src/`):
    - **4. Metric:** RMSE (also MAE, R²); persistence baseline (`t+3` = `t`).
    - **5. Models:** Ridge, KNN, random forest, XGBoost (early stopping on an inner time split, then refit with that number of trees).
    - **6. Tuning and uncertainty:** for each of 10 random states (`42*i`), grid search → best parameters → refit → test score (10 best models and 10 test scores per model), plus a month-block bootstrap of the test RMSE. To keep runtime manageable with the lag-set dimension, the RF grid is `max_depth` {5,10,20,None} × `max_features` {0.5,1.0} and the XGBoost grid is `learning_rate` {0.01,0.03,0.1,0.3,1.0} × `max_depth` {3,6,10,30} (early stopping picks the number of trees).
-   - **7. Interpretation (in this notebook):** permutation importance (30 repeats), SHAP (global summary, typical and large-error waterfalls), impurity importance; predicted vs. actual.
-
-5. `interpretability.ipynb` — **extended interpretability** (needs the outputs of step 4; no new tuning). Refits the random-state-0 best Ridge, random forest and XGBoost from `results/uncertainty_full_pipeline.csv` and checks that the test RMSE matches. Adds: permutation importance with 10 repeats as boxplots (RF and XGBoost), XGBoost weight/gain/cover, standardized Ridge coefficients, SHAP for both tree models, a method comparison with the 51 state dummies grouped, a third local SHAP waterfall (rising trend), and test RMSE by month.
+   - **7. Interpretation:** permutation importance, SHAP (global and local waterfalls), impurity importance; predicted vs. actual.
 
 Main outputs: `results/uncertainty_full_pipeline.csv` (one row per model × random state, incl. the chosen lag set), `results/uncertainty_full_pipeline_summary.csv` (mean ± std), `results/test_predictions.csv`, `results/best_model_RandomForest.joblib`, `results/permutation_importance_test.csv`, `results/local_explanations.csv`; figures `cv_scores_uncertainty.png`, `model_comparison_uncertainty.png`, `global_*.png`, `local_shap_waterfall_*.png`, `predicted_vs_actual.png`.
-
-### Figures (all PNG, 300 dpi, in `figures/`)
-
-| File | What it shows |
-|---|---|
-| `figure_1_trends.png` … `figure_4_autocorrelation.png` | EDA (midterm) |
-| `cv_scores_uncertainty.png` | Mean validation RMSE per model; error bars: ± 1 std over 10 random states and over 5 CV folds; persistence marked |
-| `model_comparison_uncertainty.png` | Test RMSE per model with random-state std, 95% bootstrap interval and the persistence baseline |
-| `figure_5_model_comparison.png` | Earlier exploratory comparison (5 seeds): training with and without the 2020-01 to 2020-03 origins |
-| `predicted_vs_actual.png` | Random forest: predicted vs. actual on the test set, plus three state time series |
-| `test_rmse_by_month.png` | Random forest vs. persistence: test RMSE for each origin month |
-| `global_permutation_importance.png` | RF permutation importance, bar chart, 30 repeats |
-| `global_permutation_boxplot_rf_xgb.png` | RF and XGBoost permutation importance, boxplots over 10 repeats |
-| `global_shap_grouped_and_impurity.png` | RF mean abs SHAP (state dummies summed) next to impurity importance |
-| `global_xgb_importance_and_ridge_coef.png` | XGBoost weight/gain/cover shares; Ridge largest absolute coefficients |
-| `global_importance_methods_compared.png` | All importance methods as shares, RF and XGBoost side by side |
-| `global_shap_summary.png`, `global_shap_summary_xgb.png` | SHAP beeswarm for RF and XGBoost (600 test rows) |
-| `local_shap_waterfall_typical.png`, `_large_error.png`, `_rising_trend.png` | Local SHAP waterfalls for three RF test predictions |
 
 Reproducibility: every random step has a fixed `random_state` (models `42*i`, bootstrap/permutation/SHAP subsample 42); the split is deterministic.
 
@@ -61,11 +41,8 @@ Recorded with the course environment: Python 3.14.6, numpy 2.4.6, pandas 3.0.3, 
 conda env create -f environment.yml && conda activate data1030
 cd src
 python regenerate_eda_figures.py
-jupyter nbconvert --to notebook --execute --inplace final_pipeline.ipynb      # tuning, results (long run)
-jupyter nbconvert --to notebook --execute --inplace interpretability.ipynb    # about 2 minutes
+jupyter nbconvert --to notebook --execute --inplace final_pipeline.ipynb
 ```
-
-`interpretability.ipynb` was also executed with Python 3.13.5, scikit-learn 1.9.1, xgboost 3.4.1, shap 0.52.0, matplotlib 3.11.2. With these versions the random forest and Ridge test RMSE match the recorded values; the XGBoost refit differs slightly (0.186 vs. 0.191 recorded for random state 0) because of the XGBoost version.
 
 ## What we have done (midterm)
 
