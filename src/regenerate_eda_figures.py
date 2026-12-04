@@ -1,8 +1,7 @@
 """Regenerate the four midterm EDA figures at 300 dpi with slide-size fonts.
 
 The plots reproduce cells 8-12 of `unemployment_linear_regression.ipynb` (same data, same
-series, same axes, titles, and labels); only the figure size, font sizes, and resolution
-differ. The midterm notebook itself is not changed.
+series, same axes and labels); titles are short and plain, matching that notebook.
 
 Run from `src/`:  python regenerate_eda_figures.py
 Inputs : ../data/state_month_unemployment.csv, ../data/eda_pairs.csv
@@ -39,7 +38,7 @@ plt.figure(figsize=(13, 6.5))
 plt.plot(plot_months, trend, color="gray", alpha=0.3, linewidth=0.9)
 plt.plot(plot_months, trend.mean(axis=1), color="tab:blue", linewidth=2.5,
          label="Equal-area mean (not the U.S. national rate)")
-plt.title("State unemployment rates rose sharply in 2020")
+plt.title("State unemployment rates")
 plt.xlabel("Reference month")
 plt.ylabel("Seasonally adjusted\nunemployment rate (%)")
 plt.xlim(plot_months.min(), plot_months.max())
@@ -55,7 +54,7 @@ plt.scatter(table.loc[~pandemic_months, "unemployment_rate"], table.loc[~pandemi
 plt.scatter(table.loc[pandemic_months, "unemployment_rate"], table.loc[pandemic_months, "target_unemployment_rate"],
             s=18, alpha=0.25, color="tab:orange", label="Origins in 2020–2021")
 plt.plot([0, 32], [0, 32], "k--", label="Future equals current")
-plt.title("Most three-month changes are small,\nwith large exceptions")
+plt.title("Current rate vs rate three months later")
 plt.xlabel("Current unemployment rate (%)")
 plt.ylabel("Unemployment rate three months later (%)")
 plt.axis("scaled")
@@ -73,7 +72,7 @@ plt.boxplot([before_2020, during_2020_2021, from_2022],
             tick_labels=["Origins\n2015–2019", "Origins\n2020–2021", "Origins\n2022–Sep 2024"],
             showmeans=True, meanprops={"marker": "D", "markersize": 9},
             flierprops={"marker": ".", "markersize": 5})
-plt.title("Calendar periods cover different unemployment ranges")
+plt.title("Target rates by period")
 plt.xlabel("Periods grouped by reference month")
 plt.ylabel("Three-month-ahead target\nunemployment rate (%)")
 plt.ylim(0, 32)
@@ -98,6 +97,6 @@ plt.xticks([1, 3, 6, 9, 12, 15, 18, 21, 24])
 plt.ylim(-1, 1)
 plt.xlabel("Lag (months)")
 plt.ylabel("Autocorrelation")
-plt.title("Unemployment autocorrelation across 50 states and DC")
+plt.title("Autocorrelation by lag")
 plt.legend()
 save("figure_4_autocorrelation.png")
