@@ -10,7 +10,7 @@ We study whether a state's recent unemployment history can predict its unemploym
 | `src/` | notebooks and scripts (run from `src/`) |
 | `figures/` | all figures, saved at 300 dpi |
 | `results/` | score tables, predictions, saved best model |
-| `report/` | midterm report (PDF, Word) |
+| `report/` | midterm report (`data1030_report_outlier.pdf`, Word) and final slides (`data1030_slides_outlier.pdf`) |
 | `environment.yml` | the course `data1030` environment (identical to the course repo's `data1030.yml`) |
 | `requirements.txt` | pip pins of the packages used, same versions |
 
@@ -28,10 +28,11 @@ Run order (from `src/`):
    - **5. Models:** Ridge, KNN, random forest, XGBoost (early stopping on an inner time split, then refit with that number of trees).
    - **6. Tuning and uncertainty:** for each of 10 random states (`42*i`), grid search → best parameters → refit → test score (10 best models and 10 test scores per model), plus a month-block bootstrap of the test RMSE. To keep runtime manageable with the lag-set dimension, the RF grid is `max_depth` {5,10,20,None} × `max_features` {0.5,1.0} and the XGBoost grid is `learning_rate` {0.01,0.03,0.1,0.3,1.0} × `max_depth` {3,6,10,30} (early stopping picks the number of trees).
    - **7. Interpretation:** permutation importance, SHAP (global and local waterfalls), impurity importance; predicted vs. actual.
+5. `interpretability.ipynb` — permutation, impurity, XGBoost/Ridge importance, and SHAP on **all 1,224 test rows** (global summaries and local waterfalls); writes the extra interpretation figures used in the talk.
 
-Main outputs: `results/uncertainty_full_pipeline.csv` (one row per model × random state, incl. the chosen lag set), `results/uncertainty_full_pipeline_summary.csv` (mean ± std), `results/test_predictions.csv`, `results/best_model_RandomForest.joblib`, `results/permutation_importance_test.csv`, `results/local_explanations.csv`; figures `cv_scores_uncertainty.png`, `model_comparison_uncertainty.png`, `global_*.png`, `local_shap_waterfall_*.png`, `predicted_vs_actual.png`.
+Main outputs: `results/uncertainty_full_pipeline.csv` (one row per model × random state, incl. the chosen lag set), `results/uncertainty_full_pipeline_summary.csv` (mean ± std), `results/test_predictions.csv`, `results/best_model_RandomForest.joblib`, `results/permutation_importance_test.csv`, `results/permutation_importance_n10_rf_xgb.csv`, `results/importance_summary.csv`, `results/local_explanations.csv`, `results/local_explanations_n3.csv`; figures `cv_scores_uncertainty.png`, `cv_scores_zoom.png`, `model_comparison_uncertainty.png`, `global_*.png` (including `global_shap_summary_xgb.png`), `local_shap_waterfall_*.png`, `predicted_vs_actual.png`, `test_rmse_by_month.png`.
 
-Reproducibility: every random step has a fixed `random_state` (models `42*i`, bootstrap/permutation/SHAP subsample 42); the split is deterministic.
+Reproducibility: every random step has a fixed `random_state` (models `42*i`, bootstrap and permutation 42); SHAP is computed on all 1,224 test rows; the split is deterministic.
 
 ### Environment
 
@@ -42,13 +43,15 @@ conda env create -f environment.yml && conda activate data1030
 cd src
 python regenerate_eda_figures.py
 jupyter nbconvert --to notebook --execute --inplace final_pipeline.ipynb
+jupyter nbconvert --to notebook --execute --inplace interpretability.ipynb
 ```
 
 ## What we have done (midterm)
 
 Start with [the main notebook](src/unemployment_linear_regression.ipynb). It includes code, saved results, and four inline EDA plots.
 
-- English report: [PDF](report/data1030_report_outlier.pdf) · [Word](report/data1030_report_outlier.docx)
+- English midterm report: [PDF](report/data1030_report_outlier.pdf) · [Word](report/data1030_report_outlier.docx)
+- Final presentation slides: [PDF](report/data1030_slides_outlier.pdf)
 - [Data dictionary](data/data_dictionary.md): column definitions, units, and all 51 area codes for the source panel and EDA pairs.
 - [Report figures](figures/): `figure_1`–`figure_4` are the EDA images embedded in the midterm report (now redrawn at 300 dpi by `src/regenerate_eda_figures.py`).
 
