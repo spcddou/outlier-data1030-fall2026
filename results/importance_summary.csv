@@ -1,10 +1,10 @@
 model,method,feature,share
 RandomForest,permutation,lag_0,0.5340417446993084
 RandomForest,permutation,lag_1,0.08800915656633945
-RandomForest,permutation,lag_2,0.09809407096519714
-RandomForest,permutation,lag_3,0.27375653929951066
-RandomForest,permutation,lag_6,0.00609848846964445
-RandomForest,permutation,lag_12,6.029087818360937e-18
+RandomForest,permutation,lag_2,0.09809407096519716
+RandomForest,permutation,lag_3,0.2737565392995106
+RandomForest,permutation,lag_6,0.006098488469644456
+RandomForest,permutation,lag_12,0.0
 RandomForest,permutation,state (51 dummies),0.0
 RandomForest,impurity,lag_0,0.4920728765871688
 RandomForest,impurity,lag_1,0.05891811335101078

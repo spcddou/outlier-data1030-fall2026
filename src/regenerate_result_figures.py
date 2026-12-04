@@ -1,13 +1,16 @@
-"""Regenerate CV, test, and predicted-vs-actual figures from saved results.
+"""Regenerate CV, test, predicted-vs-actual, and permutation figures from saved results.
 
-The plots follow cells 21 and 30 of `final_pipeline.ipynb` (same series, axes,
-labels, and plain titles). Run after that notebook, or after its result CSVs
-are already in `../results/`.
+The plots follow cells 21, 25, and 30 of `final_pipeline.ipynb` (same series, axes,
+labels, and plain titles). Feature names on the permutation chart use display
+labels only; column names in the CSV stay lag_0, lag_1, and so on. Run after
+that notebook, or after its result CSVs are already in `../results/`.
 
 Run from `src/`:  python regenerate_result_figures.py
-Inputs : ../results/uncertainty_full_pipeline_summary.csv, ../results/test_predictions.csv
+Inputs : ../results/uncertainty_full_pipeline_summary.csv, ../results/test_predictions.csv,
+         ../results/permutation_importance_test.csv
 Outputs: ../figures/cv_scores_uncertainty.png, cv_scores_zoom.png,
-         model_comparison_uncertainty.png, predicted_vs_actual.png (300 dpi)
+         model_comparison_uncertainty.png, predicted_vs_actual.png,
+         global_permutation_importance.png (300 dpi)
 """
 from pathlib import Path
 
@@ -123,3 +126,34 @@ plt.tight_layout()
 plt.savefig(FIG_DIR / "predicted_vs_actual.png", dpi=300, bbox_inches="tight")
 plt.close()
 print("saved", FIG_DIR / "predicted_vs_actual.png")
+
+
+# Permutation importance from final_pipeline cell 25 (saved CSV; display labels only).
+DISPLAY_LABELS = {
+    "lag_0": "Rate this month",
+    "lag_1": "Rate 1 month ago",
+    "lag_2": "Rate 2 months ago",
+    "lag_3": "Rate 3 months ago",
+    "lag_6": "Rate 6 months ago",
+    "lag_12": "Rate 12 months ago",
+    "state_code": "State",
+    "state": "State",
+    "state (51 dummies)": "State",
+}
+
+def display_label(name):
+    return DISPLAY_LABELS.get(name, name)
+
+perm_path = RESULTS_DIR / "permutation_importance_test.csv"
+if perm_path.exists():
+    perm_df = pd.read_csv(perm_path).sort_values("rmse_increase_mean", ascending=False)
+    p = perm_df.iloc[::-1]
+    plt.figure(figsize=(10, 6))
+    plt.barh([display_label(f) for f in p.feature], p.rmse_increase_mean,
+             xerr=p.rmse_increase_std, color="tab:green", capsize=5)
+    plt.xlabel("Increase in test RMSE when shuffled (pp)")
+    plt.title("Permutation importance, test set")
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "global_permutation_importance.png", dpi=300)
+    plt.close()
+    print("wrote", FIG_DIR / "global_permutation_importance.png")
