@@ -22,7 +22,7 @@ Run order (from `src/`):
 2. `regenerate_eda_figures.py` — redraws EDA figures 1–4 at 300 dpi with slide-size fonts (same plots as the midterm notebook).
 3. `split_preprocess_tuning.ipynb` — exploratory: first grid searches and the COVID-onset sensitivity check (earlier run, narrower grids).
 4. `final_pipeline.ipynb` — **the final results**, following the course pipeline:
-   - **2. Split:** time-based. Test = last 24 origin months (2022-10 to 2024-09); `TimeSeriesSplit(n_splits=5, gap=3)` on unique months of 2015-01 to 2022-06; 3-month gaps because the target is `t+3`. Origins 2020-01..03 (COVID onset) are removed from training rows only.
+   - **2. Split:** time-based. Test = last 24 origin months (2022-10 to 2024-09); `TimeSeriesSplit(n_splits=5, gap=3)` on unique months of 2015-01 to 2022-06; 3-month gaps because the target is `t+3`. January–March 2020 origins are kept in training as ordinary rows, with no special handling (lecture 17: "how the model behaves with respect to outliers?"; lecture 10: "the more data the better"). The COVID-onset drop in `split_preprocess_tuning.ipynb` is a sensitivity check only.
    - **3. Preprocess:** `ColumnTransformer` with `OneHotEncoder` (`state_code`) and a `LagSelector` + `StandardScaler` branch for the lags, inside each pipeline. The lag set (`{0}`, `{0,1,2,3}`, `{0,1,2,3,6}`, `{0,1,2,3,6,12}`) is a hyperparameter tuned in CV for every model (lecture 10); all candidates use the same rows.
    - **4. Metric:** RMSE (also MAE, R²); persistence baseline (`t+3` = `t`).
    - **5. Models:** Ridge, KNN, random forest, XGBoost (early stopping on an inner time split, then refit with that number of trees).
