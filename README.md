@@ -35,7 +35,7 @@ Reproducibility: every random step has a fixed `random_state` (models `42*i`, bo
 
 ### Environment
 
-Recorded with the course environment: Python 3.14.6, numpy 2.4.6, pandas 3.0.3, scikit-learn 1.9.0, xgboost 3.2.0, shap 0.52.0, matplotlib 3.11.0 (`environment.yml`; `tabpfn` and `jupyter-ai` from the course file are not used).
+The saved results and notebook outputs were produced on macOS 15.6 arm64, in the course environment: Python 3.14.6, numpy 2.4.6, pandas 3.0.3, scikit-learn 1.9.0, xgboost 3.2.0, shap 0.52.0, matplotlib 3.11.0 (`environment.yml`; `tabpfn` and `jupyter-ai` from the course file are not used). A Linux run with the same versions matches Ridge, KNN, and persistence exactly, and the random forest closely, but XGBoost differs slightly because of floating-point and early-stopping differences across platforms.
 
 ```bash
 conda env create -f environment.yml && conda activate data1030
