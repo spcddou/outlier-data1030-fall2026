@@ -37,6 +37,8 @@ Reproducibility: every random step has a fixed `random_state` (models `42*i`, pe
 
 The saved results and notebook outputs were produced on macOS 15.6 arm64, in the course environment: Python 3.14.6, numpy 2.4.6, pandas 3.0.3, scikit-learn 1.9.0, xgboost 3.2.0, shap 0.52.0, matplotlib 3.11.0 (`environment.yml`; `tabpfn` and `jupyter-ai` from the course file are not used). A Linux run with the same versions matches Ridge, KNN, and persistence exactly, and the random forest closely, but XGBoost differs slightly because of floating-point and early-stopping differences across platforms.
 
+The saved notebook outputs, results, and figures were regenerated on 2026-12-04 on macOS 15.6 arm64 in this environment: `unemployment_linear_regression.ipynb`, `final_pipeline.ipynb`, then `interpretability.ipynb` were run end to end in that order. The numbers in the slides match this run. The midterm notebook reports 86.1% of test predictions within 0.5 points (5,139 of 5,967 rows, rounding the difference to one decimal); the original midterm report PDF is kept as submitted and says 86.0%.
+
 ```bash
 conda env create -f environment.yml && conda activate data1030
 cd src
