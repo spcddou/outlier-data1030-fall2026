@@ -1,11 +1,11 @@
-"""Regenerate the four midterm EDA figures at 300 dpi with slide-size fonts.
+"""Regenerate the four midterm EDA figures at 400 dpi with slide-size fonts.
 
 The plots reproduce cells 8-12 of `unemployment_linear_regression.ipynb` (same data, same
 series, same axes and labels); titles are short and plain, matching that notebook.
 
 Run from `src/`:  python regenerate_eda_figures.py
 Inputs : ../data/state_month_unemployment.csv, ../data/eda_pairs.csv
-Outputs: ../figures/figure_1_trends.png ... figure_4_autocorrelation.png (300 dpi)
+Outputs: ../figures/figure_1_trends.png ... figure_4_autocorrelation.png (400 dpi)
 """
 from pathlib import Path
 
@@ -23,7 +23,7 @@ plt.rcParams.update({"font.size": 18, "axes.titlesize": 20, "axes.labelsize": 18
 
 def save(name):
     plt.tight_layout()
-    plt.savefig(FIG_DIR / name, dpi=300, bbox_inches="tight")
+    plt.savefig(FIG_DIR / name, dpi=400, bbox_inches="tight")
     plt.close()
     print("saved", FIG_DIR / name)
 

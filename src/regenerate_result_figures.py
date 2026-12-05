@@ -10,7 +10,7 @@ Inputs : ../results/uncertainty_full_pipeline_summary.csv, ../results/test_predi
          ../results/permutation_importance_test.csv
 Outputs: ../figures/cv_scores_uncertainty.png, cv_scores_zoom.png,
          model_comparison_uncertainty.png, predicted_vs_actual.png,
-         global_permutation_importance.png (300 dpi)
+         global_permutation_importance.png (400 dpi)
 """
 from pathlib import Path
 
@@ -55,7 +55,7 @@ axes[0].set_title("Validation RMSE")
 axes[0].legend(loc="upper center", fontsize=14)
 axes[1].set_title("Validation RMSE")
 plt.tight_layout()
-fig.savefig(FIG_DIR / "cv_scores_uncertainty.png", dpi=300)
+fig.savefig(FIG_DIR / "cv_scores_uncertainty.png", dpi=400)
 plt.close()
 print("saved", FIG_DIR / "cv_scores_uncertainty.png")
 
@@ -68,17 +68,11 @@ ax.set_xticks(x, labels)
 ax.set_ylabel("Mean validation RMSE (pp)")
 ax.legend(loc="upper right", fontsize=14)
 plt.tight_layout()
-fig.savefig(FIG_DIR / "cv_scores_zoom.png", dpi=300)
+fig.savefig(FIG_DIR / "cv_scores_zoom.png", dpi=400)
 plt.close()
 print("saved", FIG_DIR / "cv_scores_zoom.png")
 
 plt.figure(figsize=(11, 6.5))
-interval = np.vstack([
-    summary.test_rmse_mean - summary.test_rmse_boot_low,
-    summary.test_rmse_boot_high - summary.test_rmse_mean,
-]).clip(0)
-plt.errorbar(x + 0.12, summary.test_rmse_mean, yerr=interval, fmt="none", ecolor="silver", elinewidth=3, capsize=6,
-             label="95% bootstrap interval (test months)")
 plt.errorbar(x, summary.test_rmse_mean, yerr=summary.test_rmse_std, fmt="none", ecolor="black", elinewidth=3, capsize=8,
              label="± 1 std over 10 random states")
 plt.scatter(x, summary.test_rmse_mean, s=160, c=colors, zorder=3)
@@ -89,7 +83,7 @@ plt.ylim(0, None)
 plt.title("Test RMSE")
 plt.legend(loc="lower center")
 plt.tight_layout()
-plt.savefig(FIG_DIR / "model_comparison_uncertainty.png", dpi=300)
+plt.savefig(FIG_DIR / "model_comparison_uncertainty.png", dpi=400)
 plt.close()
 print("saved", FIG_DIR / "model_comparison_uncertainty.png")
 
@@ -123,7 +117,7 @@ axes[1].set_ylabel("Unemployment rate (%)")
 axes[1].set_title("Three states")
 axes[1].legend(loc="center left", bbox_to_anchor=(1.01, 0.5))
 plt.tight_layout()
-plt.savefig(FIG_DIR / "predicted_vs_actual.png", dpi=300, bbox_inches="tight")
+plt.savefig(FIG_DIR / "predicted_vs_actual.png", dpi=400, bbox_inches="tight")
 plt.close()
 print("saved", FIG_DIR / "predicted_vs_actual.png")
 
@@ -154,6 +148,6 @@ if perm_path.exists():
     plt.xlabel("Increase in test RMSE when shuffled (pp)")
     plt.title("Permutation importance, test set")
     plt.tight_layout()
-    plt.savefig(FIG_DIR / "global_permutation_importance.png", dpi=300)
+    plt.savefig(FIG_DIR / "global_permutation_importance.png", dpi=400)
     plt.close()
     print("wrote", FIG_DIR / "global_permutation_importance.png")
